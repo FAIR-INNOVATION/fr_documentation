@@ -984,3 +984,78 @@
         robot.CloseRPC();
         return 0;
     }
+
+获取机器人DH补偿模型
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+    
+.. code-block:: c++
+    :linenos:
+
+    /**
+    * @brief 获取机器人DH补偿模型
+    * @param [out] mode 0-DH1.0；1-DH2.0
+    * @return 错误码
+    */
+    errno_t GetDHCompenMode(int& mode);
+
+获取机器人DH2.0参数
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+    
+.. code-block:: c++
+    :linenos:
+
+    /**
+    * @brief 获取机器人DH2.0参数
+    * @param [out] d 连杆偏距(mm)
+    * @param [out] a 连杆长度(mm)
+    * @param [out] alpha 连杆扭角(°)
+    * @param [out] beta 连杆偏角(°)
+    * @param [out] theta 关节零位(°)
+    * @return 错误码
+    */
+    errno_t GetDHAllParam(double d[6], double a[6], double alpha[6], double beta[6], double theta[6]);
+
+获取机器人DH补偿模型及DH2.0参数代码示例
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+    
+.. code-block:: c++
+    :linenos:
+
+    int TestGetRobotDHParam()
+    {
+        ROBOT_STATE_PKG pkg = {};
+        FRRobot robot;
+        robot.LoggerInit();
+        robot.SetLoggerLevel(1);
+        robot.SetReConnectParam(true, 30000, 500);
+        int rtn = robot.RPC("192.168.58.2");
+        if (rtn != 0)
+        {
+            return -1;
+        }
+        int compenMode = 0;
+        robot.GetDHCompenMode(compenMode);
+        printf("GetDHCompenMode %d\n", compenMode);
+        if (compenMode == 0)
+        {
+            double dh[6] = { 0 };
+            int retval = 0;
+            retval = robot.GetDHCompensation(dh);
+            cout << "retval is: " << retval << endl;
+            cout << "dh is: " << dh[0] << " " << dh[1] << " " << dh[2] << " " << dh[3] << " " << dh[4] << " " << dh[5] << endl;
+        }
+        else if (compenMode == 1)
+        {
+            double d[6] = { 0.0 }, a[6] = { 0.0 }, alpha[6] = { 0.0 }, beta[6] = { 0.0 }, theta[6] = { 0.0 };
+            robot.GetDHAllParam(d, a, alpha, beta, theta);
+            printf("GetDHAllParam d   %f %f %f %f %f %f\n", d[0], d[1], d[2], d[3], d[4], d[5]);
+            printf("GetDHAllParam a   %f %f %f %f %f %f\n", a[0], a[1], a[2], a[3], a[4], a[5]);
+            printf("GetDHAllParam alpha   %f %f %f %f %f %f\n", alpha[0], alpha[1], alpha[2], alpha[3], alpha[4], alpha[5]);
+            printf("GetDHAllParam beta   %f %f %f %f %f %f\n", beta[0], beta[1], beta[2], beta[3], beta[4], beta[5]);
+            printf("GetDHAllParam theta   %f %f %f %f %f %f\n", theta[0], theta[1], theta[2], theta[3], theta[4], theta[5]);
+        }
+        robot.Sleep(1000);
+        robot.CloseRPC();
+        robot.Sleep(1000);
+        return 0;
+    }    

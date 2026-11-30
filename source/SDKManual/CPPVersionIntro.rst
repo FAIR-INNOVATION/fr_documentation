@@ -13,6 +13,18 @@
      - **日期**
      - **更新描述**
 
+   * - V4.0.2
+     - 2026-11-27
+     - | 1.修改WeaveSetPara()设置摆动参数接口，增加weavePendulumLength摇枪摆长、weavePendulumAngle摇枪摆角参数，默认值0；未启用摇枪摆动时仍按原14参数下发，兼容旧版控制器；
+       | 2.修改SetAxleLuaEnableDeviceType()、GetAxleLuaEnableDeviceType()、GetAxleLuaEnableDevice()接口，新增末端吸盘设备使能项；
+       | 3.修改DataPackageUpgrade()上传数据备份包接口，增加是否上传安全配置参数及安全密码参数，默认不上传安全配置参数；
+       | 4.新增GetDHCompenMode()获取机器人DH补偿模型接口；
+       | 5.新增GetDHAllParam()获取机器人DH2.0参数接口，输出d、a、alpha、beta、theta五组参数；
+       | 6.新增SetCartOffsetRT()设置运动实时偏移接口，通过8080指令帧（cmdID 1368）低延迟下发；
+       | 7.新增焊接参数设置接口SetWeldType()、SetWeldCompany()、SetWeldWFS()、SetWeldArcLen()、SetWeldArcCtrl()、SetWeldSlot()、SetWeldDisable()，以及UDP自定义控制字配置接口SetweldWFSUdpNum()、SetWeldArcLenUdpNum()、SetWeldArcCtrlUdpNum()、SetWeldSlotUdpNum()、SetWeldDisableExtDoNum()、SetWeldSynStateExtDINum()；
+       | 8.新增焊接状态反馈接口GetWeldSynState()获取协同状态、GetWeldWfsFeedback()获取实际送丝速度，以及状态字配置接口SetWeldWfsFeedbackUdpNum()；
+       | 9.新增末端吸盘接口SetAxleSuckerFunc()、GetAxleSuckerFunc()、SetAxleSuckerCtrl()、SetAxleSuckerAct()、GetAxleSuckerState()、WaitAxleSuckerState()；末端吸盘功能码新增Bit11-通道一控制使能、Bit12-通道二控制使能；
+
    * - V4.0.1
      - 2026-10-27
      - | 1.修改GetGripperMotionDone()获取夹爪运动状态、GripperWaitMotionDone()等待夹爪运动完成指令参数描述，夹爪运动状态参数增加运动完成检测到物体掉落状态；

@@ -10,7 +10,7 @@
 
 PDF下载
 ------------------
-    :download:`法奥协作机器人用户手册 <https://pan.baidu.com/s/1h2MI4tcTjbdaK9hXUqEVYA?pwd=g3nd>`
+    :download:`法奥协作机器人用户手册 <https://console.box.lenovo.com/l/u1FDxR>`
 
 快速开始
 ------------

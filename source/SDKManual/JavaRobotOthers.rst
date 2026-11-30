@@ -660,10 +660,12 @@ UDP发送指令帧
 
     /**
     * @brief 数据备份包上传升级
-    * @param [in] filePath 上传数据备份包文件路径；D://zUP/fr_user_data.tar.gz
+    * @param filePath 上传数据备份包文件路径；D://zUP/fr_user_data.tar.gz
+    * @param isSafetyParamUpgrade 是否升级安全配置参数
+    * @param pwd 安全密码
     * @return 错误码
     */
-    public int DataPackageUpgrade(String filePath)
+    public int DataPackageUpgrade(String filePath, boolean isSafetyParamUpgrade, String pwd)
 
 获取数据备份包升级进度百分比
 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
@@ -687,7 +689,7 @@ UDP发送指令帧
         int rtn = 0;
         robot.Sleep(200);
 
-        rtn = robot.DataPackageUpgrade("D://zUP/upgrade/FR3WMS/fr_user_data.tar.gz");
+        rtn = robot.DataPackageUpgrade("D://zUP/upgrade/FR3WMS/fr_user_data.tar.gz", true, "12345678");
         System.out.println("robot DataPackageUpgrade rtn is " + rtn);
 
         int upgradeProgress = 0;
@@ -698,4 +700,50 @@ UDP发送指令帧
             System.out.println("robot data package upgrade progress : " + upgradeProgress);
             robot.Sleep(200);
         }
+
+    }
+
+摇枪摆动参数设置代码示例
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+.. code-block:: Java
+    :linenos:
+
+    public static int TestWeaveWithSwing(Robot robot)
+    {
+        int rtn = 0;
+        JointPos j1 = new JointPos(-72.561, -38.933, 92.047, -143.101, -90.000, 17.439);
+        JointPos j2 = new JointPos(-100.211, -44.358, 105.565, -151.192, -90.007, -10.211);
+
+        DescPose desc_pos1 = new DescPose(-300.008, 599.999, -199.999, -0.013, -0.004, 0.000);
+        DescPose desc_pos2 = new DescPose(-0.004, 599.977, -200.038, -0.017, -0.004, 0.000);
+
+        DescPose offset_pos = new DescPose(0, 0, 0, 0, 0, 0);
+        ExaxisPos epos = new ExaxisPos(0, 0, 0, 0);
+        int tool = 1;
+        int user = 0;
+        double vel = 100.0;
+        double acc = 100.0;
+        double ovl = 100.0;
+        double oacc = 100.0;
+        double blendT = -1.0;
+        double blendR = -1.0;
+        int flag = 0;
+        int search = 0;
+        int blendMode = 0;
+        int velAccMode = 0;
+        robot.SetSpeed(5);
+
+        rtn = robot.WeaveSetPara(0, 10, 1.000000, 0, 2.000000, 0.000000, 0.000000, 0, 50, 80, 0, 1, 0.000000, 0.000000, 20, 15);
+        System.out.println("rtn is: " + rtn);
+        rtn = robot.MoveJ(j1, desc_pos1, tool, user, vel, acc, ovl, epos, blendT, flag, offset_pos);
+        System.out.printf("movej errcode:%d\n", rtn);
+        robot.WeaveStart(0);
+        rtn = robot.MoveL(j2, desc_pos2, tool, user, vel, acc, ovl, blendR, blendMode, epos, search, flag, offset_pos, oacc, velAccMode, 0, 10);
+        System.out.printf("movel errcode:%d\n", rtn);
+        robot.WeaveEnd(0);
+
+        robot.Sleep(1000);
+        robot.CloseRPC();
+        robot.Sleep(1000);
+        return 0;
     }

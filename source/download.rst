@@ -388,11 +388,11 @@
 FAIRINO SimMachine
 -----------------------
 
-    :download:`FAIRINO SimMachine VMware <https://pan.baidu.com/s/1CqIJL9lyk6UPjc54AmDStQ?pwd=66mm>`
+    :download:`FAIRINO SimMachine VMware <https://console.box.lenovo.com/l/zothIL>`
     
-    :download:`FAIRINO SimMachine Docker <https://pan.baidu.com/s/1lslVsbsUPWkTjKdsLbB2kw?pwd=u75y>`
+    :download:`FAIRINO SimMachine Docker <https://console.box.lenovo.com/l/10kunD>`
     
-    :download:`FAIRINO_SimMachine_Software <https://pan.baidu.com/s/10KxStE-zYE-ZbOQOpocO9w?pwd=f6rc>`
+    :download:`FAIRINO_SimMachine_Software <https://console.box.lenovo.com/l/o5rCw2>`
 
 CPP SDK
 ---------------------------------
@@ -434,7 +434,7 @@ Java SDK
 
 机器人软件下载
 ---------------------------------
-    :download:`FAIRINO-CobotSoftware-QX-V4.0.1-20261027.zip <https://pan.baidu.com/s/1MV17yKw3Eklwjv1ffPlrcw?pwd=fa9w>`
+    :download:`FAIRINO-CobotSoftware-QX-V4.0.2-20261127.zip <https://console.box.lenovo.com/l/31LhGm>`
     
-    :download:`FAIRINO-CobotSoftware-LA-V4.0.1-20261027.zip <https://pan.baidu.com/s/12ine48Sa_vxbh9OL6mp0Dg?pwd=dw7a>`
+    :download:`FAIRINO-CobotSoftware-LA-V4.0.2-20261127.zip <https://console.box.lenovo.com/l/S5735c>`
 

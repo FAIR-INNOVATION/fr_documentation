@@ -770,10 +770,13 @@ UDP发送指令帧
     :stub-columns: 1
     :widths: 10 30
 
-    "原型", "``DataPackageUpgrade(self, filePath)``"
+    "原型", "``DataPackageUpgrade(self, filePath, isSafetyParamUpgrade=0, pwd="")``"
     "描述", "数据备份包上传升级"
     "必选参数", "
-    - ``filePath``：上传数据备份包文件路径；D://zUP/fr_user_data.tar.gz"
+    - ``filePath``：上传数据备份包文件路径；D://zUP/fr_user_data.tar.gz
+    - ``isSafetyParamUpgrade``：是否升级安全配置参数
+    - ``pwd``：安全密码
+    "
     "默认参数", "无"
     "返回值", "错误码 成功-0  失败- errcode"
 
@@ -810,22 +813,41 @@ UDP发送指令帧
 .. code-block:: python
     :linenos:
 
+    from fairino import Robot
+    import time
+
     def test_data_package_upgrade(robot):
-    """Data package upgrade test"""
-    print("\n========== Data Package Upgrade Test ==========")
+        """Data package upgrade test with password"""
+        print("\n========== Data Package Upgrade Test ==========")
 
-    time.sleep(0.2)  # 200ms
-
-    # Data package upgrade
-    rtn = robot.DataPackageUpgrade("D://zUP/upgrade/FR5/fr_user_data.tar.gz")
-    print(f"robot DataPackageUpgrade rtn is {rtn}")
-
-    # Poll upgrade progress until 100%
-    upgradeProgress = 0
-    while upgradeProgress < 100:
-        rtn, upgradeProgress = robot.GetDataPackageUpgradeProgress()
-        print(f"robot data package upgrade progress : {upgradeProgress}")
         time.sleep(0.2)  # 200ms
+
+        # Data package upgrade with encryption enabled and password
+        rtn = robot.DataPackageUpgrade("D://zUP/fr_user_data.tar.gz", True, "12345678")
+        print(f"robot DataPackageUpgrade rtn is {rtn}")
+
+        # Poll upgrade progress until 100%
+        upgradeProgress = 0
+        while upgradeProgress < 100:
+            rtn, upgradeProgress = robot.GetDataPackageUpgradeProgress()
+            print(f"robot data package upgrade progress : {upgradeProgress}")
+            time.sleep(0.2)  # 200ms
+
+
+    def main():
+        # Establish connection with the robot controller
+        robot = Robot.RPC('192.168.58.2')
+        time.sleep(0.5)  # Wait for connection and data reception
+
+        # Run data package upgrade test
+        test_data_package_upgrade(robot)
+
+        # Close connection
+        robot.CloseRPC()
+
+
+    if __name__ == "__main__":
+        main()
         
 关节全参数升级并查询关节全参数升级进度代码示例
 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++

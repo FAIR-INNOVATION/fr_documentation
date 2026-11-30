@@ -862,7 +862,7 @@
     int GetAxleLuaEnableStatus(int[] status)
 
 设置末端LUA末端设备启用类型
-+++++++++++++++++++++++++++++++++++++++++++++++++++++++
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 .. code-block:: Java
     :linenos:
 
@@ -872,40 +872,43 @@
     * @param gripperEnable 夹爪启用状态，0-不启用；1-启用
     * @param IOEnable IO设备启用状态，0-不启用；1-启用
     * @param dexhandEnable 灵巧手启用状态，0-不启用；1-启用
+    * @param suckerEnable 末端吸盘设备启用状态，0-不启用；1-启用；
+    * 默认-1：不传或传-1时按原四参数下发，兼容未升级控制器
     * @return  错误码
     */
-    public int SetAxleLuaEnableDeviceType(int forceSensorEnable, int gripperEnable, int IOEnable, int dexhandEnable)
+    public int SetAxleLuaEnableDeviceType(int forceSensorEnable, int gripperEnable, int IOEnable, int dexhandEnable, int suckerEnable)
 
 获取末端LUA末端设备启用类型
-+++++++++++++++++++++++++++++++++++++++++++++++++++++++
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 .. code-block:: Java
     :linenos:
 
     /**
-     * @brief 获取末端LUA末端设备启用类型
-     * @param enable enable[0]:forceSensorEnable 力传感器启用状态，0-不启用；1-启用
-     * @param enable enable[1]:gripperEnable 夹爪启用状态，0-不启用；1-启用
-     * @param enable enable[2]:IOEnable IO设备启用状态，0-不启用；1-启用
-     * @param enable enable[3]:dexhandEnable 灵巧手启用状态，0-不启用；1-启用
-     * @return  错误码
-     */
+    * @brief 获取末端LUA末端设备启用类型
+    * @param enable enable[0]:forceSensorEnable 力传感器启用状态，0-不启用；1-启用
+    * @param enable enable[1]:gripperEnable 夹爪启用状态，0-不启用；1-启用
+    * @param enable enable[2]:IOEnable IO设备启用状态，0-不启用；1-启用
+    * @param enable enable[3]:dexhandEnable 灵巧手启用状态，0-不启用；1-启用
+    * @param enable enable[4]:suckerEnable 末端吸盘设备启用状态，0-不启用；1-启用
+    * @return  错误码
+    */
     public int GetAxleLuaEnableDeviceType(int[] enable)
 
 获取当前配置的末端设备
-+++++++++++++++++++++++++++++++++++++++++++++++++++++++
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 .. code-block:: Java
     :linenos:
 
     /**
-     * @brief 获取当前配置的末端设备
-     * @param forceSensorEnable 力传感器启用设备编号 0-未启用；1-启用
-     * @param gripperEnable 夹爪启用设备编号，0-不启用；1-启用
-     * @param IODeviceEnable IO设备启用设备编号，0-不启用；1-启用
-     * @param dexhandEnable 灵巧手启用状态，0-不启用；1-启用
-     * @return  错误码
-     */
-    public int GetAxleLuaEnableDevice(int[] forceSensorEnable, int[] gripperEnable, int[] IODeviceEnable, int[] dexhandEnable)
-
+    * @brief 获取当前配置的末端设备
+    * @param forceSensorEnable 力传感器启用设备编号 0-未启用；1-启用
+    * @param gripperEnable 夹爪启用设备编号，0-不启用；1-启用
+    * @param IODeviceEnable IO设备启用设备编号，0-不启用；1-启用
+    * @param dexhandEnable 灵巧手启用状态，0-不启用；1-启用
+    * @param suckerEnable 末端吸盘启用设备编号，0-不启用；1-启用（逗号串第40~47项）
+    * @return  错误码
+    */
+    public int GetAxleLuaEnableDevice(int[] forceSensorEnable, int[] gripperEnable, int[] IODeviceEnable, int[] dexhandEnable, int[] suckerEnable)
 
 设置启用夹爪动作控制功能
 +++++++++++++++++++++++++++++++++++++++++++++++++++++++
@@ -2248,3 +2251,208 @@ SmartTool按钮代码示例
         }
         return 0;
     }
+ 
+设置启用末端吸盘动作控制功能码
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+.. code-block:: Java
+    :linenos:
+
+    /**
+    * @brief 设置启用末端吸盘动作控制功能码
+    * @param [in] id 站号
+    * @param [in] func 功能码数组，长度16，下标0~15对应Bit0~Bit15：
+    * 0-吸盘初始化；1-设置通道一最大真空度；2-设置通道一最小真空度；
+    * 3-设置通道二最大真空度；4-设置通道二最小真空度；5-读通道一状态；6-读通道二状态；
+    * 7-读初始化状态；8-读故障码；9-读通道一实际真空度；10-读通道二实际真空度；
+    * 11-通道一控制使能；12-通道二控制使能；
+    * 每项 0-不启用；1-启用
+    * @return 错误码
+    */
+    public int SetAxleSuckerFunc(int id, int[] func)
+
+获取末端吸盘动作控制功能码
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+.. code-block:: Java
+    :linenos:
+
+    /**
+    * @brief 获取末端吸盘动作控制功能码
+    * @param [in] id 站号
+    * @param [out] func 功能码数组，长度16，下标0~15对应Bit0~Bit15，含义同 SetAxleSuckerFunc
+    * @return 错误码
+    */
+    public int GetAxleSuckerFunc(int id, int[] func)
+
+设置末端吸盘控制参数
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+.. code-block:: Java
+    :linenos:
+
+    /**
+    * @brief 设置末端吸盘控制参数
+    * @param [in] id 站号
+    * @param [in] channel 通道使能，长度4：channel[0]=1-使能，0-不使能（下标0-3对应通道1-通道4）
+    * @param [in] minPress 最小真空度，长度4
+    * @param [in] maxPress 最大真空度（吸盘错误码），长度4
+    * @param [in] time 超时时间(ms)
+    * @return 错误码
+    */
+    public int SetAxleSuckerCtrl(int id, int[] channel, int[] minPress, int[] maxPress, int time)
+
+激活/复位吸盘
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+.. code-block:: Java
+    :linenos:
+
+    /**
+    * @brief 激活/复位吸盘
+    * @param [in] id 站号
+    * @param [in] act 1-激活；0-复位
+    * @return 错误码
+    */
+    public int SetAxleSuckerAct(int id, int act)
+
+获取末端吸盘状态
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+.. code-block:: Java
+    :linenos:
+
+    /**
+    * @brief 获取末端吸盘状态
+    * @param [in] channel 吸盘通道；0-3（对应通道1-通道4）
+    * @param [out] enable 激活状态
+    * @param [out] done 吸附完成状态
+    * @param [out] vacuumValue 真空度
+    * @param [out] error 吸盘错误码
+    * @return 错误码
+    */
+    public int GetAxleSuckerState(int channel, int[] enable, int[] done, int[] vacuumValue, int[] error)
+
+等待末端吸盘吸附完成信号
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+.. code-block:: Java
+    :linenos:
+
+    /**
+    * @brief 等待末端吸盘吸附完成信号
+    * @param [in] channel 吸盘通道；0-3（对应通道1-通道4）
+    * @param [in] timeout 超时时间(ms)，-1 表示永远等待
+    * @param [in] state 状态：0-未吸附物体；1-吸附物体；2-物体脱落
+    * @param [in] strategy 超时策略：0-报错停止；1-继续运行
+    * @return 错误码
+    */
+    public int WaitAxleSuckerState(int channel, int timeout, int state, int strategy)
+
+末端吸盘接口代码示例
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+.. code-block:: Java
+    :linenos:
+
+    public static void TestAxleSucker(Robot robot)
+    {
+        JointPos j1 = new JointPos(168.610, -49.414, 19.171, -59.520, -90.466, -9.516);
+        JointPos j2 = new JointPos(168.610, -53.606, 31.351, -67.508, -90.466, -9.516);
+        DescPose d1 = new DescPose(725.139, -42.866, 573.293, 179.690, -0.420, -91.872);
+        DescPose d2 = new DescPose(725.147, -42.866, 543.279, 179.689, -0.421, -91.872);
+        ExaxisPos ex = new ExaxisPos(0.0, 0.0, 0.0, 0.0);
+        DescPose zeroOff = new DescPose(0.0, 0.0, 0.0, 0.0, 0.0, 0.0);
+
+        int rtn;
+        int id = 1;                                 // 站号
+
+        // 末端设备使能：使能末端吸盘，并回读确认（不传吸盘参数时仍按原四参数下发）
+        int[] forceEn = new int[]{0};
+        int[] gripEn = new int[]{0};
+        int[] ioEn = new int[]{0};
+        int[] dexEn = new int[]{0};
+        int[] suckEn = new int[]{0};
+        rtn = robot.GetAxleLuaEnableDeviceType(forceEn, gripEn, ioEn, dexEn, suckEn);
+        System.out.println("GetAxleLuaEnableDeviceType rtn=" + rtn + ", force=" + forceEn[0]
+                + ", gripper=" + gripEn[0] + ", io=" + ioEn[0]
+                + ", dexhand=" + dexEn[0] + ", sucker=" + suckEn[0]);
+
+        rtn = robot.SetAxleLuaEnableDeviceType(forceEn[0], gripEn[0], ioEn[0], dexEn[0], 1);
+        System.out.println("SetAxleLuaEnableDeviceType(sucker=1): " + rtn);
+
+        rtn = robot.GetAxleLuaEnableDeviceType(forceEn, gripEn, ioEn, dexEn, suckEn);
+        System.out.println("GetAxleLuaEnableDeviceType(after set) rtn=" + rtn + ", sucker=" + suckEn[0]);
+
+        int[] forceArr = new int[8];
+        int[] gripperArr = new int[8];
+        int[] ioArr = new int[8];
+        int[] dexArr = new int[8];
+        int[] suckArr = new int[8];
+        rtn = robot.GetAxleLuaEnableDevice(forceArr, gripperArr, ioArr, dexArr, suckArr);
+        System.out.println("GetAxleLuaEnableDevice rtn=" + rtn + ", sucker=" + Arrays.toString(suckArr));
+
+        // 功能码数组 func[0]~func[12] 对应 Bit0~Bit12，全部启用
+        // 其中 func[11]=Bit11-通道一控制使能，func[12]=Bit12-通道二控制使能
+        int[] suckerFunc = new int[16];
+        for (int i = 0; i <= 12; i++)
+        {
+            suckerFunc[i] = 1;
+        }
+        rtn = robot.SetAxleSuckerFunc(id, suckerFunc);
+        System.out.println("SetAxleSuckerFunc: " + rtn);
+
+        // 读回16项功能码：func[11]/func[12] 为通道一/通道二控制使能
+        int[] funcValue = new int[16];
+        rtn = robot.GetAxleSuckerFunc(id, funcValue);
+        System.out.println("GetAxleSuckerFunc rtn=" + rtn + ", value=" + Arrays.toString(funcValue));
+
+        rtn = robot.SetAxleSuckerAct(id, 0);        // 0-复位
+        System.out.println("SetAxleSuckerAct(0): " + rtn);
+
+        rtn = robot.SetAxleSuckerAct(id, 1);        // 1-激活
+        System.out.println("SetAxleSuckerAct(1): " + rtn);
+
+        robot.Sleep(2000);
+        rtn = robot.MoveL(j2, d2, 0, 0, 100, 100, 100, -1, 0, ex, 0, 0, zeroOff, 100, 0, 0, 10);
+        System.out.println("moveL errcode:" + rtn);
+
+        int[] channel = new int[]{1, 1, 0, 0};       // 1-使能；0-不使能
+        int[] minPress = new int[]{60, 60, 0, 0};    // 最小真空度
+        int[] maxPress = new int[]{70, 70, 0, 0};    // 最大真空度
+        rtn = robot.SetAxleSuckerCtrl(id, channel, minPress, maxPress, 6000);
+        System.out.println("SetAxleSuckerCtrl: " + rtn);
+
+        // 等待通道1(channel=0)吸附物体：
+        rtn = robot.WaitAxleSuckerState(0, 6000, 1, 0);
+        // 等待通道2(channel=1)吸附物体：
+        rtn = robot.WaitAxleSuckerState(1, 6000, 1, 0);
+        System.out.println("WaitAxleSuckerState: " + rtn);
+
+        int count = 10;
+        for (int i = 0; i < count; i++)
+        {
+            // channel 0~3 依次对应通道1~通道4，这里打印前两个通道的数据
+            for (int ch = 0; ch < 2; ch++)
+            {
+                int[] enable = new int[]{0};
+                int[] done = new int[]{0};
+                int[] vacuumValue = new int[]{0};
+                int[] error = new int[]{0};
+                rtn = robot.GetAxleSuckerState(ch, enable, done, vacuumValue, error);
+                System.out.println("[" + (i + 1) + "/" + count + "] 通道" + (ch + 1)
+                        + "(channel=" + ch + ") rtn=" + rtn
+                        + ", enable=" + enable[0] + ", done=" + done[0]
+                        + ", vacuumValue=" + vacuumValue[0] + ", error=" + error[0]);
+            }
+            robot.Sleep(500);
+            System.out.println("00000: " + rtn);
+        }
+        System.out.println("11111111: " + rtn);
+        rtn = robot.MoveL(j1, d1, 0, 0, 100, 100, 100, -1, 0, ex, 0, 0, zeroOff, 100, 0, 0, 10);
+        System.out.println("moveL errcode:" + rtn);
+
+        // 等待结束后关闭通道：channel 原值为 {1,1,0,0}(使能)，必须重新赋值为全关
+        channel = new int[]{0, 0, 0, 0};
+        rtn = robot.SetAxleSuckerCtrl(id, channel, minPress, maxPress, 8000);
+        System.out.println("SetAxleSuckerCtrl(等待后关闭通道): " + rtn);
+
+        // 等待通道1(channel=0)释放物体：
+        rtn = robot.WaitAxleSuckerState(0, 6000, 0, 0);
+        // 等待通道2(channel=1)释放物体：
+        rtn = robot.WaitAxleSuckerState(1, 6000, 0, 0);
+        System.out.println("WaitAxleSuckerState: " + rtn);
+    }        

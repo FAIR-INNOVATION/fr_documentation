@@ -817,9 +817,11 @@ UDP指令下发代码示例
     /**
     * @brief 数据备份包上传升级
     * @param [in] filePath 上传数据备份包文件路径；D://zUP/fr_user_data.tar.gz
+    * @param [in] isSafetyParamUpgrade 是否升级安全配置参数
+    * @param [in] pwd 安全密码
     * @return 错误码
     */
-    errno_t DataPackageUpgrade(std::string filePath);
+    errno_t DataPackageUpgrade(std::string filePath, bool isSafetyParamUpgrade = false, std::string pwd = "");
     
 获取数据备份包升级进度百分比
 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
@@ -853,9 +855,8 @@ UDP指令下发代码示例
         }
         robot.SetReConnectParam(true, 30000, 500);
         robot.Sleep(200);
-        rtn = robot.DataPackageUpgrade("D://zUP/upgrade/FR5/fr_user_data.tar.gz");
+        rtn = robot.DataPackageUpgrade("D://zUP/upgrade/FR5/fr_user_data.tar.gz", true, "12345678");
         printf("robot DataPackageUpgrade rtn is %d\n", rtn);
-        
         int upgradeProgress = 0;
         while (upgradeProgress < 100)
         {

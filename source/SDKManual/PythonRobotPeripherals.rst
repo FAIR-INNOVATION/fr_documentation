@@ -913,26 +913,26 @@
     - ``enable``：0-不启用；1-启用"
 
 设置末端LUA末端设备启用类型
-+++++++++++++++++++++++++++++++++++++++++++++
-.. versionadded:: python SDK-v2.0.5
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 .. csv-table:: 
     :stub-columns: 1
     :widths: 10 30
 
-    "原型", "``SetAxleLuaEnableDeviceType(self, forceSensorEnable, gripperEnable, IOEnable, dexhandEnable)``"
+    "原型", "``SetAxleLuaEnableDeviceType(self, forceSensorEnable, gripperEnable, IOEnable, dexhandEnable, suckerEnable=-1)``"
     "描述", "设置末端LUA末端设备启用类型"
     "必选参数", "
     - ``forceSensorEnable``：力传感器启用状态，0-不启用；1-启用
     - ``gripperEnable``：夹爪启用状态，0-不启用；1-启用
     - ``IOEnable``：IO设备启用状态，0-不启用；1-启用
-    - ``dexhandEnable``：灵巧手启用状态，0-不启用；1-启用"
+    - ``dexhandEnable``：灵巧手启用状态，0-不启用；1-启用
+    - ``suckerEnable``：末端吸盘设备启用状态，0-不启用；1-启用；默认-1：不传或传-1时按原四参数下发，兼容未升级控制器
+    "
     "默认参数", "无"
     "返回值", "错误码 成功-0  失败- errcode "
 
 获取末端LUA末端设备启用类型
-+++++++++++++++++++++++++++++++++++++++++++++
-.. versionadded:: python SDK-v2.0.5
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 .. csv-table:: 
     :stub-columns: 1
@@ -946,11 +946,12 @@
     - ``forceSensorEnable``：力传感器启用状态，0-不启用；1-启用
     - ``gripperEnable``：夹爪启用状态，0-不启用；1-启用
     - ``IOEnable``：IO设备启用状态，0-不启用；1-启用
-    - ``dexhandEnable``：灵巧手启用状态，0-不启用；1-启用"
+    - ``dexhandEnable``：灵巧手启用状态，0-不启用；1-启用
+    - ``suckerEnable``：末端吸盘设备启用状态，0-不启用；1-启用；
+    "
 
 获取当前配置的末端设备
-+++++++++++++++++++++++++++++++++++++++++++++
-.. versionadded:: python SDK-v2.0.5
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 .. csv-table:: 
     :stub-columns: 1
@@ -964,7 +965,9 @@
     - ``forceSensorEnable[8]``：力传感器启用状态，0-不启用；1-启用
     - ``gripperEnable[8]``：夹爪启用状态，0-不启用；1-启用
     - ``IOEnable[8]``：IO设备启用状态，0-不启用；1-启用
-    - ``dexhandEnable``：灵巧手启用状态，0-不启用；1-启用"
+    - ``dexhandEnable``：灵巧手启用状态，0-不启用；1-启用
+    - ``suckerEnable``：末端吸盘启用设备编号，0-不启用；1-启用（逗号串第40~47项）
+    "
 
 设置启用夹爪动作控制功能
 +++++++++++++++++++++++++++++++++++++++++++++
@@ -2347,3 +2350,236 @@ SmartTool按钮代码示例
     # 普通摆动结束
     rtn = robot.WeaveEnd(0)
     print(f"WeaveEnd: {rtn}")
+
+设置启用末端吸盘动作控制功能码
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+.. csv-table:: 
+    :stub-columns: 1
+    :widths: 10 30
+
+    "原型", "``SetAxleSuckerFunc(self, id, func)``"
+    "描述", "设置启用末端吸盘动作控制功能码"
+    "必选参数", "
+    - ``id``: 站号
+    - ``func``: 功能码数组，长度16，下标0~15对应Bit0~Bit15,0-吸盘初始化；1-设置通道一最大真空度；2-设置通道一最小真空度；
+    3-设置通道二最大真空度；4-设置通道二最小真空度；5-读通道一状态；6-读通道二状态；
+    7-读初始化状态；8-读故障码；9-读通道一实际真空度；10-读通道二实际真空度；
+    11-通道一控制使能；12-通道二控制使能；
+    每项 0-不启用；1-启用"
+    "默认参数", "无"
+    "返回值", "错误码 成功-0  失败- errcode"  
+
+获取末端吸盘动作控制功能码
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+.. csv-table:: 
+    :stub-columns: 1
+    :widths: 10 30
+
+    "原型", "``GetAxleSuckerFunc(self, id)``"
+    "描述", "获取末端吸盘动作控制功能码"
+    "必选参数", "无"
+    "默认参数", "无"
+    "返回值", "错误码 成功-0  失败- errcode
+    - ``id``: 站号
+    - ``func``: 功能码数组，长度16，下标0~15对应Bit0~Bit15，含义同 SetAxleSuckerFunc
+    "  
+  
+设置末端吸盘控制参数
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+.. csv-table:: 
+    :stub-columns: 1
+    :widths: 10 30
+
+    "原型", "``SetAxleSuckerCtrl(self, id, channel, minPress, maxPress, time)``"
+    "描述", "设置末端吸盘控制参数"
+    "必选参数", "
+    - ``id``: 站号
+    - ``channel``: 通道使能，长度4：channel[0]=1-使能，0-不使能（下标0-3对应通道1-通道4）
+    - ``minPress``: 最小真空度，长度4
+    - ``maxPress``: 最大真空度（吸盘错误码），长度4
+    - ``time``: 超时时间(ms)
+    "
+    "默认参数", "无"
+    "返回值", "错误码 成功-0  失败- errcode"  
+
+激活/复位吸盘
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+.. csv-table:: 
+    :stub-columns: 1
+    :widths: 10 30
+
+    "原型", "``SetAxleSuckerAct(self, id, act)``"
+    "描述", "激活/复位吸盘"
+    "必选参数", "
+    - ``id``: 站号
+    - ``act``: 1-激活；0-复位
+    "
+    "默认参数", "无"
+    "返回值", "错误码 成功-0  失败- errcode"  
+
+获取末端吸盘状态
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+.. csv-table:: 
+    :stub-columns: 1
+    :widths: 10 30
+
+    "原型", "``GetAxleSuckerState(self, channel)``"
+    "描述", "获取末端吸盘状态"
+    "必选参数", "
+    - ``channel``:吸盘通道；0-3（对应通道1-通道4）
+    "
+    "默认参数", "无"
+    "返回值", "错误码 成功-0  失败- errcode
+    - ``enable``: 激活状态
+    - ``done``: 吸附完成状态
+    - ``vacuumValue``: 真空度
+    - ``error``: 吸盘错误码
+    "  
+
+等待末端吸盘吸附完成信号
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+.. csv-table:: 
+    :stub-columns: 1
+    :widths: 10 30
+
+    "原型", "``WaitAxleSuckerState(self, channel, timeout, state, strategy)``"
+    "描述", "等待末端吸盘吸附完成信号"
+    "必选参数", "
+    - ``channel``:吸盘通道；0-3（对应通道1-通道4）
+    - ``timeout``: 超时时间(ms)，-1 表示永远等待
+    - ``state``: 状态：0-未吸附物体；1-吸附物体；2-物体脱落
+    - ``strategy``: 超时策略：0-报错停止；1-继续运行
+    "
+    "默认参数", "无"
+    "返回值", "错误码 成功-0  失败- errcode" 
+
+末端吸盘接口代码示例
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+.. code-block:: python
+    :linenos:  
+
+    from fairino import Robot
+    import time
+
+
+    def main():
+        # Establish connection with the robot controller
+        robot = Robot.RPC('192.168.58.2')
+        time.sleep(0.5)  # Wait for connection and data reception
+
+        print("========== End Sucker Interface Test ==========")
+
+        # Define motion points
+        j1 = [168.610, -49.414, 19.171, -59.520, -90.466, -9.516]
+        j2 = [168.610, -53.606, 31.351, -67.508, -90.466, -9.516]
+        d1 = [725.139, -42.866, 573.293, 179.690, -0.420, -91.872]
+        d2 = [725.147, -42.866, 543.279, 179.689, -0.421, -91.872]
+        ex = [0.0, 0.0, 0.0, 0.0]
+        zeroOff = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+
+        id = 1  # Slave station number
+
+        # ========== Enable end device: enable sucker and read back ==========
+        rtn, forceEn, gripEn, ioEn, dexEn, suckEn = robot.GetAxleLuaEnableDeviceType()
+        print(f"GetAxleLuaEnableDeviceType rtn={rtn}, force={forceEn}, gripper={gripEn}, io={ioEn}, dexhand={dexEn}, sucker={suckEn}")
+
+        rtn = robot.SetAxleLuaEnableDeviceType(forceEn, gripEn, ioEn, dexEn, 1)
+        print(f"SetAxleLuaEnableDeviceType(sucker=1): {rtn}")
+
+        rtn, forceEn, gripEn, ioEn, dexEn, suckEn = robot.GetAxleLuaEnableDeviceType()
+        print(f"GetAxleLuaEnableDeviceType(after set) rtn={rtn}, sucker={suckEn}")
+
+        # ========== Get enable device arrays ==========
+        rtn, forceArr, gripperArr, ioArr, dexArr, suckArr = robot.GetAxleLuaEnableDevice()
+        print(f"GetAxleLuaEnableDevice rtn={rtn}, sucker={suckArr}")
+
+        # ========== Set sucker function codes ==========
+        # func[0]~func[12] correspond to Bit0~Bit12, all enabled
+        # func[11]=Bit11-channel1 control enable, func[12]=Bit12-channel2 control enable
+        suckerFunc = [0] * 16
+        for i in range(13):
+            suckerFunc[i] = 1
+
+        rtn = robot.SetAxleSuckerFunc(id, suckerFunc)
+        print(f"SetAxleSuckerFunc: {rtn}")
+
+        # Read back 16 function codes
+        rtn, funcValue = robot.GetAxleSuckerFunc(id)
+        print(f"GetAxleSuckerFunc rtn={rtn}, value={funcValue}")
+
+        # ========== Reset and activate sucker ==========
+        rtn = robot.SetAxleSuckerAct(id, 0)  # 0-reset
+        print(f"SetAxleSuckerAct(0): {rtn}")
+
+        rtn = robot.SetAxleSuckerAct(id, 1)  # 1-activate
+        print(f"SetAxleSuckerAct(1): {rtn}")
+
+        time.sleep(2)
+
+        # ========== Move to suction position ==========
+        rtn = robot.MoveL(desc_pos=d2, tool=0, user=0, joint_pos=j2,
+                        vel=100, acc=100, ovl=100, blendR=-1, blendMode=0,
+                        exaxis_pos=ex, search=0, offset_flag=0, offset_pos=zeroOff,
+                        oacc=100, config=0, velAccParamMode=0, overSpeedStrategy=0, speedPercent=10)
+        print(f"moveL errcode:{rtn}")
+
+        # ========== Set sucker control parameters ==========
+        channel = [1, 1, 0, 0]     # 1-enable, 0-disable
+        minPress = [60, 60, 0, 0]  # Minimum vacuum pressure
+        maxPress = [70, 70, 0, 0]  # Maximum vacuum pressure
+        rtn = robot.SetAxleSuckerCtrl(id, channel, minPress, maxPress, 6000)
+        print(f"SetAxleSuckerCtrl: {rtn}")
+
+        # Wait channel 1 (channel=0) to pick object
+        rtn = robot.WaitAxleSuckerState(0, 6000, 1, 0)
+        print(f"WaitAxleSuckerState ch0 pick: {rtn}")
+
+        # Wait channel 2 (channel=1) to pick object
+        rtn = robot.WaitAxleSuckerState(1, 6000, 1, 0)
+        print(f"WaitAxleSuckerState ch1 pick: {rtn}")
+
+        # ========== Query sucker state for 10 cycles ==========
+        count = 10
+        for i in range(count):
+            # channel 0~3 correspond to channels 1~4, print first two channels
+            for ch in range(2):
+                rtn, enable, done, vacuumValue, error = robot.GetAxleSuckerState(ch)
+                print(f"[{i + 1}/{count}] Channel{ch + 1}(channel={ch}) rtn={rtn}, "
+                    f"enable={enable}, done={done}, vacuumValue={vacuumValue}, error={error}")
+            time.sleep(0.5)
+            print(f"00000: {rtn}")
+
+        print(f"11111111: {rtn}")
+
+        # ========== Move to lift position ==========
+        rtn = robot.MoveL(desc_pos=d1, tool=0, user=0, joint_pos=j1,
+                        vel=100, acc=100, ovl=100, blendR=-1, blendMode=0,
+                        exaxis_pos=ex, search=0, offset_flag=0, offset_pos=zeroOff,
+                        oacc=100, config=0, velAccParamMode=0, overSpeedStrategy=0, speedPercent=10)
+        print(f"moveL errcode:{rtn}")
+
+        # ========== Close all channels after waiting ==========
+        channel = [0, 0, 0, 0]
+        rtn = robot.SetAxleSuckerCtrl(id, channel, minPress, maxPress, 8000)
+        print(f"SetAxleSuckerCtrl(close channels): {rtn}")
+
+        # Wait channel 1 (channel=0) to release object
+        rtn = robot.WaitAxleSuckerState(0, 6000, 0, 0)
+        print(f"WaitAxleSuckerState ch0 release: {rtn}")
+
+        # Wait channel 2 (channel=1) to release object
+        rtn = robot.WaitAxleSuckerState(1, 6000, 0, 0)
+        print(f"WaitAxleSuckerState ch1 release: {rtn}")
+
+        # Close connection
+        robot.CloseRPC()
+
+
+    if __name__ == "__main__":
+        main()
