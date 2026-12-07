@@ -364,7 +364,7 @@
 FAIRINO SimMachine
 -----------------------
 
-    :download:`FAIRINO SimMachine VMware <https://pan.baidu.com/s/1GMNo0ulLUvf9M3PHI3MkTA?pwd=wy4a>`
+    :download:`FAIRINO SimMachine System <https://pan.baidu.com/s/1GMNo0ulLUvf9M3PHI3MkTA?pwd=wy4a>`
     
     :download:`FAIRINO SimMachine Docker <https://pan.baidu.com/s/1yuhz-nrUoni9YbDmfOyDZw?pwd=i3ur>`
     
