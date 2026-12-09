@@ -14,7 +14,7 @@
 
 手册以 VirtualBox 为例进行说明。
 
-在浏览器中搜索 VirtualBox 官网，或直接访问https://www.virtualbox.org/wiki/Downloads 下载安装包，下载后按默认配置安装即可。
+在浏览器中搜索 VirtualBox 官网，或直接访问 https://www.virtualbox.org/wiki/Downloads 下载安装包，下载后按默认配置安装即可。
 
 本手册操作演示所用版本：Version 7.1.12。
 
